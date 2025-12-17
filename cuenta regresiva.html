@@ -1,0 +1,785 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para el amor de mi vida</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #F5E8DC 0%, #E8D5C4 100%);
+            color: #5C4033;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow-x: hidden;
+            padding: 20px;
+            position: relative;
+        }
+        
+        /* Partículas flotantes de fondo */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(216, 27, 96, 0.3);
+            font-size: 20px;
+            animation: float-up 8s infinite linear;
+        }
+        
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+            opacity: 0;
+            background: linear-gradient(45deg, #C0392B, #E74C3C, #8E24AA);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideInDown 2s ease-out 0.5s forwards,
+                       textGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes textGlow {
+            from {
+                text-shadow: 0 0 20px rgba(192, 57, 43, 0.5);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(192, 57, 43, 0.8);
+            }
+        }
+        
+        p.subtitle {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            margin-bottom: 30px;
+            font-style: italic;
+            font-weight: 400;
+            opacity: 0;
+            animation: slideInLeft 2s ease-out 1.5s forwards,
+                       pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        #tree-container {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            margin: 0 auto 30px auto;
+            position: relative;
+            opacity: 0;
+            animation: containerAppear 1s ease-out 2.5s forwards;
+        }
+        
+        @keyframes containerAppear {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        canvas {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+            transition: transform 0.3s ease;
+        }
+        
+        canvas:hover {
+            transform: scale(1.05);
+        }
+        
+        .footer-text {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 7s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .counter {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: clamp(10px, 3vw, 25px);
+            max-width: 500px;
+            margin: 0 auto;
+            font-weight: bold;
+            opacity: 0;
+            animation: slideInUp 2s ease-out 7.5s forwards;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px 10px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        .time-unit:nth-child(1) { animation-delay: 8s; }
+        .time-unit:nth-child(2) { animation-delay: 8.2s; }
+        .time-unit:nth-child(3) { animation-delay: 8.4s; }
+        .time-unit:nth-child(4) { animation-delay: 8.6s; }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .time-unit:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .number {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-weight: 800;
+            background: linear-gradient(45deg, #C0392B, #E74C3C);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: numberGlow 3s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+        
+        @keyframes numberGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .label {
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5C4033;
+            margin-top: 5px;
+        }
+        
+        /* Pantalla de carga inicial */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #F5E8DC 0%, #E8D5C4 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 1s ease-out;
+        }
+        
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loading-text {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #5C4033;
+            text-align: center;
+            animation: loadingPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes loadingPulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        
+        /* Responsividad mejorada */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .container {
+                width: 95%;
+            }
+            
+            #tree-container {
+                height: 250px;
+                margin-bottom: 25px;
+            }
+            
+            .counter {
+                gap: 15px;
+            }
+            
+            .time-unit {
+                padding: 12px 8px;
+                border-radius: 12px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                margin-bottom: 10px;
+            }
+            
+            p.subtitle {
+                margin-bottom: 20px;
+            }
+            
+            #tree-container {
+                height: 200px;
+                margin-bottom: 20px;
+            }
+            
+            .counter {
+                gap: 10px;
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .time-unit {
+                padding: 10px 5px;
+                border-radius: 10px;
+            }
+            
+            .footer-text {
+                margin-bottom: 15px;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            .counter {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de carga -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-text">
+            Plantando semillas de amor...<br>
+            <small>💖 Creciendo para ti 💖</small>
+        </div>
+    </div>
+    
+    <!-- Partículas flotantes -->
+    <div class="floating-hearts"></div>
+    
+    <div class="container">
+        <h1>Para el amor de mi vida</h1>
+        <p class="subtitle">Si pudiera elegir, te elegiría mil veces más...</p>
+        
+        <div id="tree-container">
+            <canvas id="heartTree"></canvas>
+        </div>
+        
+        <p class="footer-text">Mi amor por ti comenzó hace...</p>
+        
+        <div class="counter" id="counter">
+            <div class="time-unit">
+                <span class="number" id="days">0</span>
+                <span class="label">Días</span>
+            </div>
+            <div class="time-unit">
+                <span class="number" id="hours">0</span>
+                <span class="label">Horas</span>
+            </div>
+            <div class="time-unit">
+                <span class="number" id="minutes">0</span>
+                <span class="label">Minutos</span>
+            </div>
+            <div class="time-unit">
+                <span class="number" id="seconds">0</span>
+                <span class="label">Segundos</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales para la animación del árbol
+        let growthProgress = 0;
+        let maxGrowthProgress = 1;
+        let isGrowing = false;
+        let animationTime = 0;
+        let hearts = [];
+        let branches = [];
+        let isAnimationComplete = false;
+        
+        // Pantalla de carga
+        setTimeout(() => {
+            document.getElementById('loadingScreen').classList.add('hidden');
+            startTreeGrowthAnimation();
+        }, 2000);
+        
+        // Crear partículas flotantes
+        function createFloatingHearts() {
+            const heartsContainer = document.querySelector('.floating-hearts');
+            
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '💖';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }
+            
+            setInterval(createHeart, 2000);
+            
+            for(let i = 0; i < 3; i++) {
+                setTimeout(createHeart, i * 700);
+            }
+        }
+        
+        // Contador de tiempo mejorado
+        const startDate = new Date('March 4, 2023 00:00:00').getTime();
+        
+        function updateCounter() {
+            const now = new Date().getTime();
+            const difference = now - startDate;
+            
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            
+            updateNumberWithAnimation('days', days);
+            updateNumberWithAnimation('hours', hours);
+            updateNumberWithAnimation('minutes', minutes);
+            updateNumberWithAnimation('seconds', seconds);
+        }
+        
+        function updateNumberWithAnimation(id, newValue) {
+            const element = document.getElementById(id);
+            const currentValue = parseInt(element.innerText);
+            
+            if (currentValue !== newValue) {
+                element.style.transform = 'scale(1.2)';
+                element.innerText = newValue;
+                
+                setTimeout(() => {
+                    element.style.transform = 'scale(1)';
+                }, 200);
+            }
+        }
+        
+        setInterval(updateCounter, 1000);
+        updateCounter();
+        
+        // Canvas setup
+        const canvas = document.getElementById('heartTree');
+        const ctx = canvas.getContext('2d');
+        
+        function resizeCanvas() {
+            const container = document.getElementById('tree-container');
+            canvas.width = container.offsetWidth * 2;
+            canvas.height = container.offsetHeight * 2;
+        }
+        
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        
+        // Clase para representar ramas
+        class Branch {
+            constructor(startX, startY, endX, endY, width, generation, angle, parentBranch) {
+                this.startX = startX;
+                this.startY = startY;
+                this.endX = endX;
+                this.endY = endY;
+                this.width = width;
+                this.generation = generation;
+                this.angle = angle;
+                this.parentBranch = parentBranch;
+                this.currentLength = 0;
+                this.maxLength = Math.sqrt(Math.pow(endX - startX, 2) + Math.pow(endY - startY, 2));
+                this.isComplete = false;
+                this.children = [];
+                this.hearts = [];
+                this.hasGrown = false;
+            }
+            
+            update(deltaTime) {
+                if (!this.hasGrown && this.shouldGrow()) {
+                    this.currentLength += deltaTime * (this.maxLength / 800); // Velocidad de crecimiento
+                    
+                    if (this.currentLength >= this.maxLength) {
+                        this.currentLength = this.maxLength;
+                        this.isComplete = true;
+                        this.hasGrown = true;
+                        this.createChildren();
+                        this.createHearts();
+                    }
+                }
+                
+                // Actualizar hijos
+                this.children.forEach(child => child.update(deltaTime));
+                
+                // Actualizar corazones
+                this.hearts.forEach(heart => heart.update());
+            }
+            
+            shouldGrow() {
+                return this.parentBranch === null || this.parentBranch.isComplete;
+            }
+            
+            createChildren() {
+                if (this.generation < 6 && this.maxLength > 15) {
+                    const branchLength = this.maxLength * (0.6 + Math.random() * 0.2);
+                    const currentEndX = this.startX + Math.cos(this.angle) * this.currentLength;
+                    const currentEndY = this.startY + Math.sin(this.angle) * this.currentLength;
+                    
+                    // Rama izquierda
+                    const leftAngle = this.angle - (0.3 + Math.random() * 0.4);
+                    const leftEndX = currentEndX + Math.cos(leftAngle) * branchLength;
+                    const leftEndY = currentEndY + Math.sin(leftAngle) * branchLength;
+                    const leftBranch = new Branch(
+                        currentEndX, currentEndY, leftEndX, leftEndY,
+                        this.width * 0.7, this.generation + 1, leftAngle, this
+                    );
+                    this.children.push(leftBranch);
+                    
+                    // Rama derecha
+                    const rightAngle = this.angle + (0.3 + Math.random() * 0.4);
+                    const rightEndX = currentEndX + Math.cos(rightAngle) * branchLength;
+                    const rightEndY = currentEndY + Math.sin(rightAngle) * branchLength;
+                    const rightBranch = new Branch(
+                        currentEndX, currentEndY, rightEndX, rightEndY,
+                        this.width * 0.7, this.generation + 1, rightAngle, this
+                    );
+                    this.children.push(rightBranch);
+                }
+            }
+            
+            createHearts() {
+                if (this.generation >= 4 && Math.random() < 0.8) {
+                    const currentEndX = this.startX + Math.cos(this.angle) * this.currentLength;
+                    const currentEndY = this.startY + Math.sin(this.angle) * this.currentLength;
+                    
+                    for (let i = 0; i < 2 + Math.random() * 3; i++) {
+                        const offsetX = (Math.random() - 0.5) * 20;
+                        const offsetY = (Math.random() - 0.5) * 20;
+                        this.hearts.push(new AnimatedHeart(
+                            currentEndX + offsetX,
+                            currentEndY + offsetY,
+                            8 + Math.random() * 12
+                        ));
+                    }
+                }
+            }
+            
+            draw() {
+                if (this.currentLength > 0) {
+                    ctx.save();
+                    
+                    // Gradiente para el tronco/rama
+                    const gradient = ctx.createLinearGradient(
+                        this.startX, this.startY,
+                        this.startX + Math.cos(this.angle) * this.currentLength,
+                        this.startY + Math.sin(this.angle) * this.currentLength
+                    );
+                    
+                    if (this.generation === 0) {
+                        gradient.addColorStop(0, "#6B4423");
+                        gradient.addColorStop(1, "#4A3B2C");
+                    } else {
+                        gradient.addColorStop(0, "#4A3B2C");
+                        gradient.addColorStop(1, "#3D2F1F");
+                    }
+                    
+                    ctx.strokeStyle = gradient;
+                    ctx.lineWidth = this.width;
+                    ctx.lineCap = 'round';
+                    
+                    const endX = this.startX + Math.cos(this.angle) * this.currentLength;
+                    const endY = this.startY + Math.sin(this.angle) * this.currentLength;
+                    
+                    // Efecto de crecimiento con ligero balanceo
+                    const sway = Math.sin(animationTime * 0.01 + this.angle) * (this.generation * 0.5);
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(this.startX, this.startY);
+                    ctx.lineTo(endX + sway, endY);
+                    ctx.stroke();
+                    
+                    ctx.restore();
+                }
+                
+                // Dibujar hijos
+                this.children.forEach(child => child.draw());
+                
+                // Dibujar corazones
+                this.hearts.forEach(heart => heart.draw());
+            }
+        }
+        
+        // Clase para corazones animados
+        class AnimatedHeart {
+            constructor(x, y, size) {
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.pulse = Math.random() * 2 * Math.PI;
+                this.pulseSpeed = 0.03 + Math.random() * 0.02;
+                this.color = this.getRandomColor();
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.01;
+                this.opacity = 0;
+                this.targetOpacity = 0.8 + Math.random() * 0.2;
+                this.appearanceDelay = Math.random() * 1000;
+                this.hasAppeared = false;
+            }
+            
+            getRandomColor() {
+                const colors = ['#FF6F61', '#D81B60', '#8E24AA', '#E91E63', '#FFD700', '#FF1744', '#E91E63'];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            update() {
+                if (!this.hasAppeared) {
+                    this.appearanceDelay -= 16;
+                    if (this.appearanceDelay <= 0) {
+                        this.hasAppeared = true;
+                    }
+                    return;
+                }
+                
+                this.pulse += this.pulseSpeed;
+                this.rotation += this.rotationSpeed;
+                
+                if (this.opacity < this.targetOpacity) {
+                    this.opacity += 0.02;
+                }
+            }
+            
+            draw() {
+                if (!this.hasAppeared || this.opacity <= 0) return;
+                
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+                
+                const pulseSize = this.size * (1 + Math.sin(this.pulse) * 0.2);
+                ctx.fillStyle = this.color;
+                
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(-pulseSize / 2, -pulseSize / 2, -pulseSize, pulseSize / 3, 0, pulseSize);
+                ctx.bezierCurveTo(pulseSize, pulseSize / 3, pulseSize / 2, -pulseSize / 2, 0, 0);
+                ctx.fill();
+                
+                // Efecto de brillo
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                
+                ctx.restore();
+            }
+        }
+        
+        // Función para iniciar la animación de crecimiento
+        function startTreeGrowthAnimation() {
+            isGrowing = true;
+            
+            // Crear el tronco principal
+            const centerX = canvas.width / 2;
+            const baseY = canvas.height - 100;
+            const trunkHeight = 120;
+            
+            const mainTrunk = new Branch(
+                centerX, baseY,
+                centerX, baseY - trunkHeight,
+                20, 0, -Math.PI / 2, null
+            );
+            
+            branches = [mainTrunk];
+        }
+        
+        // Función principal de animación
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            if (isGrowing) {
+                animationTime += 16;
+                
+                // Actualizar todas las ramas
+                branches.forEach(branch => branch.update(16));
+                
+                // Verificar si el crecimiento está completo
+                let allComplete = true;
+                function checkComplete(branch) {
+                    if (!branch.isComplete) allComplete = false;
+                    branch.children.forEach(checkComplete);
+                }
+                branches.forEach(checkComplete);
+                
+                if (allComplete && branches.length > 0) {
+                    isGrowing = false;
+                    isAnimationComplete = true;
+                    // Iniciar partículas flotantes cuando el árbol esté completo
+                    setTimeout(createFloatingHearts, 1000);
+                }
+            } else if (isAnimationComplete) {
+                animationTime += 16;
+                
+                // Continuar la animación suave después del crecimiento
+                branches.forEach(branch => {
+                    function updateHearts(b) {
+                        b.hearts.forEach(heart => heart.update());
+                        b.children.forEach(updateHearts);
+                    }
+                    updateHearts(branch);
+                });
+            }
+            
+            // Dibujar todas las ramas
+            branches.forEach(branch => branch.draw());
+            
+            requestAnimationFrame(animate);
+        }
+        
+        // Inicializar animación después de que aparezca el contenedor
+        setTimeout(() => {
+            animate();
+        }, 2500);
+        
+        // Efectos hover
+        document.querySelectorAll('.time-unit').forEach(unit => {
+            unit.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.05)';
+            });
+            
+            unit.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
